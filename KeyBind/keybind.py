@@ -416,7 +416,7 @@ def save_all_profiles(bindings: dict, make_backup: bool = True,
     active = read_active_profiles(exe_name)
     for who in players:
         values = values_by_player[who]
-        # 写游戏当前使用的那个文件（例如 config123.dat 指向 Ameame.pf）
+        # 写游戏当前使用的那个文件（由 config123.dat 指定，例如 xxx.pf）
         for filename in (active[who],):
             if write_profile_keys(filename, values, make_backup):
                 written.append(filename)
