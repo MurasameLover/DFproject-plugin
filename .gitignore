@@ -1,14 +1,14 @@
-# 本地备份（含个人机签数据，不上传）
+# 个人机签备份（含私人存档，绝不上传）
 backups/
 *.bak
 
+# 个人键位配置（每人键位不同）
+keybind.json
+
 # 运行日志
-daemon.log
 *.log
+daemon.log
 
 # Python 缓存
 __pycache__/
 *.pyc
-
-# 本地键位配置（每个人的键位不同，不上传）
-keybind.json

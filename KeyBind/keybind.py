@@ -174,7 +174,26 @@ PROFILE_DIR_NAME = "profile"
 PROFILE_FILES = ("Profile1P.dat", "Profile2P.dat", "profile1p.pf", "profile2p.pf")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GAME_ROOT = os.path.dirname(HERE)          # KeyBind 的上一级 = 游戏根目录
+
+
+def _find_game_root(start: str) -> str:
+    """从插件所在目录向上找含 th123 子目录的游戏根目录。
+
+    正常用法是把 KeyBind 文件夹和 th123 并排放在同一层，此时第一层就能找到。
+    多向上找几层是为了容错（例如把仓库整个下载下来、多套了一层目录）。
+    """
+    cur = start
+    for _ in range(4):
+        if os.path.isdir(os.path.join(cur, "th123")):
+            return cur
+        parent = os.path.dirname(cur)
+        if parent == cur:
+            break
+        cur = parent
+    return os.path.dirname(start)   # 找不到就用默认：插件目录的上一级
+
+
+GAME_ROOT = _find_game_root(HERE)
 TH123_DIR = os.path.join(GAME_ROOT, "th123")
 PROFILE_DIR = os.path.join(TH123_DIR, PROFILE_DIR_NAME)
 BACKUP_DIR = os.path.join(HERE, "backups")
