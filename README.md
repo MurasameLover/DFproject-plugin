@@ -7,7 +7,7 @@
 把仓库里的 **`KeyBind` 整个文件夹**，放到 **`th123` 文件夹的同一级目录**（游戏根目录）：
 
 ```
-Hisoutensoku Win10\
+xxxxxxxxxxxxxx\
 ├── th123\                  ← 游戏目录（本来就有）
 │   ├── th123.exe
 │   └── profile\
